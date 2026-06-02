@@ -7,8 +7,8 @@ Lambda は dispatcher から `your_turn` リクエストを受け取り、HMAC �
 
 ## 準備
 
-Python 3.12 のほか、AWS CDK、AWS CLI、Node.js/npm が必要です。
-AWSアカウントの認証設定、cdk bootstrap などを事前に行う必要があります（[参考](https://dev.classmethod.jp/articles/aws-cdk-environment-setup-for-beginners/)）。
+Python 3.12 のほか、AWS CDK、AWS CLI、Node.js/npm が必要です。  
+AWSアカウントの認証設定、cdk bootstrap などを事前に行う必要があります（[参考](https://dev.classmethod.jp/articles/aws-cdk-environment-setup-for-beginners/)）。  
 この README に記載しているコマンドは、主に macOS / Linux 向けです。Windows の方は適宜読み替えてください。
 
 このサンプルでは、ついたて将棋のエンジンとして[こちら](https://github.com/tsuboshun/tsuitate-shogi-crates)のライブラリを使用しています。Lambda Linux/arm64 向けの wheel は上記レポジトリの `scripts/build_py_game_lambda_wheel.sh` により作成できます。作成された `target` フォルダをこちらのルートフォルダ直下に配置してください。
@@ -76,7 +76,7 @@ cdk deploy \
 
 deploy 後、AWS のコンソール上 CloudFront から `BotCloudFrontDomainName` の distribution を Free plan (CloudFront Free flat-rate plan) に紐づけます。
 
-Free plan 紐づけ後、plan 側で関連付けられた AWS WAF WebACL に以下の rule を設定してください。
+Free plan 紐づけ後、plan 側で関連付けられた AWS WAF WebACL に以下の rule を設定してください。  
 CDK で独自 WebACL を作ると Free plan に紐づけられないため、これらの rule は AWS コンソール上の plan 側 WebACL で管理します。
 
 | Name | Action | 条件 |
@@ -89,7 +89,8 @@ AWSリソースを一通り削除するには、以下のコマンドを実行�
 cdk destroy
 ```
 
-`cdk destroy` 後も、一部の関連リソースや料金が残っていないか AWS コンソールで確認してください。
+Free plan への紐づけを行った場合は、エラーになる場合があります。  
+そのときは、AWS コンソールの CloudFormation のページから再度スタックの削除をお願いします。
 
 ## テスト
 
