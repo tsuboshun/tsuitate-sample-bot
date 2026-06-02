@@ -22,9 +22,7 @@ Lambda に deploy する wheel と、ローカルでテストを実行する whe
 
 ```bash
 pip install maturin
-maturin build --release
-cd ..
-pip install target/wheels/tsuitate_bindings-*.whl
+python -m maturin develop
 ```
 
 ## デプロイ方法
