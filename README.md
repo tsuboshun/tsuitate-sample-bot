@@ -113,7 +113,7 @@ pytest
 ## パラメータ
 
 - `WEBHOOK_SECRET`: ついたて将棋ビューワーで一度だけ返されるシークレット。CDK の `WebhookSecret` パラメータから設定されます。
-- `MAX_BODY_BYTES`: 受け付ける request body の最大バイト数。未指定時は `16384`。
+- `MAX_BODY_BYTES`: 受け付ける request body の最大バイト数。未指定時は `128 * 1024`。
 - `WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS`: HMAC timestamp の許容秒数。未指定時は `300`。
 - `ReservedConcurrency`: Lambda の同時実行数上限。未指定時は `2`。非常時は `0` に変更すると停止できます。
 - `WebhookPath`: bot 登録に使う webhook path。HMAC secret とは別のランダム値を指定してください。Free plan 側 WebACL でも同じ path だけを許可してください。

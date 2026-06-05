@@ -16,7 +16,7 @@ except ImportError:
 
 
 _TSUITATE_BINDINGS = None
-DEFAULT_MAX_BODY_BYTES = 16 * 1024
+DEFAULT_MAX_BODY_BYTES = 128 * 1024
 
 
 class ConfigurationError(Exception):
