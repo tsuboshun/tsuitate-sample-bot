@@ -62,7 +62,7 @@ cdk deploy \
   --parameters WebhookPath=/webhook/<上で生成したランダム値>
 ```
 
-deploy 後に出力される `BotEndpointUrl` を bot の `endpoint` として、ついたて将棋ビューワーに登録します。
+deploy 後に出力される `BotEndpointUrl` を bot の `endpoint` として、[こちら](https://tsuitateviewer.web.app/bot)のページからついたて将棋ビューワーに登録します。
 
 登録時に表示される Webhook Secret を使用して、同じ `WebhookPath` のまま再度 deploy します。Webhook Secret はあとから再表示できないので、安全な場所に控えてください。
 
