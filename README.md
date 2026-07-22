@@ -2,8 +2,7 @@
 
 ついたて将棋ビューワーの bot を AWS CloudFront + WAF + Lambda として実装する最小テンプレートです。
 
-Lambda は dispatcher から `your_turn` リクエストを受け取り、HMAC 署名を検証してから、bot の指し手を `move` として返します。
-現在の局面は `positions` の最新 SFEN から取得します。
+Lambda はサイトの dispatcher から `your_turn` リクエストを受け取り、HMAC 署名を検証してから、bot の指し手を `move` として返します。
 
 ## 準備
 
@@ -27,7 +26,7 @@ python -m maturin develop
 
 ## デプロイ方法
 
-ルートフォルダ直下 `target/wheels` に Lambda と同じ CPU architecture / Linux 向けの `tsuitate_bindings` wheel を配置してから deploy します。この CDK Stack は、`arm64` / Python 3.12 の Lambda 実行環境向けに作成しています。
+ルートフォルダ直下 `target/wheels` に Lambda Linux/arm64 向けの `tsuitate_bindings` wheel を配置してから deploy します。
 
 配置例:
 
@@ -54,7 +53,7 @@ pip install -r requirements.txt
 openssl rand -hex 16
 ```
 
-`WebhookSecret` は必須パラメータです。ついたて将棋ビューワーへの登録前は本物の Secret がまだないため、初回 deploy では仮の値を使います。このとき、あとで使い続ける `WebhookPath` も同時に指定してください。
+`WebhookSecret` は必須パラメータです。ついたて将棋ビューワーへの登録前はまだ発行されていないため、初回 deploy では仮の値を使います。このとき、あとで使い続ける `WebhookPath` も同時に指定してください。
 
 ```bash
 cdk deploy \
@@ -62,7 +61,7 @@ cdk deploy \
   --parameters WebhookPath=/webhook/<上で生成したランダム値>
 ```
 
-deploy 後に出力される `BotEndpointUrl` を bot の `endpoint` として、[こちら](https://tsuitateviewer.web.app/bot)のページからついたて将棋ビューワーに登録します。
+deploy 後に出力される `BotEndpointUrl` を bot の `endpoint` として、ついたて将棋ビューワーに登録します。
 
 登録時に表示される Webhook Secret を使用して、同じ `WebhookPath` のまま再度 deploy します。Webhook Secret はあとから再表示できないので、安全な場所に控えてください。
 
@@ -76,8 +75,7 @@ cdk deploy \
 
 deploy 後、AWS のコンソール上 CloudFront から `BotCloudFrontDomainName` の distribution を Free plan (CloudFront Free flat-rate plan) に紐づけます。
 
-Free plan 紐づけ後、plan 側で関連付けられた AWS WAF WebACL に以下の rule を設定してください。  
-CDK で独自 WebACL を作ると Free plan に紐づけられないため、これらの rule は AWS コンソール上の plan 側 WebACL で管理します。
+Free plan 紐づけ後、plan 側で関連付けられた AWS WAF WebACL に以下のルールを設定してください。
 
 | Name | Action | 条件 |
 | --- | --- | --- |
@@ -90,7 +88,7 @@ cdk destroy
 ```
 
 Free plan への紐づけを行った場合は、エラーになる場合があります。  
-そのときは、AWS コンソールの CloudFormation のページから再度スタックの削除をお願いします。
+そのときは、AWS コンソールの CloudFormation のページからスタックの削除をお願いします。
 
 ## テスト
 
@@ -113,10 +111,10 @@ pytest
 ## パラメータ
 
 - `WEBHOOK_SECRET`: ついたて将棋ビューワーで一度だけ返されるシークレット。CDK の `WebhookSecret` パラメータから設定されます。
-- `MAX_BODY_BYTES`: 受け付ける request body の最大バイト数。未指定時は `128 * 1024`。
+- `MAX_BODY_BYTES`: 受け付けるリクエストの最大バイト数。未指定時は `128 * 1024`。
 - `WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS`: HMAC timestamp の許容秒数。未指定時は `300`。
 - `ReservedConcurrency`: Lambda の同時実行数上限。未指定時は `2`。非常時は `0` に変更すると停止できます。
-- `WebhookPath`: bot 登録に使う webhook path。HMAC secret とは別のランダム値を指定してください。Free plan 側 WebACL でも同じ path だけを許可してください。
+- `WebhookPath`: bot 登録に使う webhook path。HMAC secret とは別のランダム値を指定してください。
 
 ## dispatcher からのリクエストモデル
 
@@ -161,7 +159,7 @@ type BotTurnRequest = {
 
 パラメータの意味:
 - `number`: 同じ色の中で何番目の参加者かを表す 0 始まりの番号。リレー形式の場合のみ 1 以上になり得る。
-- `ply`: 初期盤面を 0 とした手数。反則手も手数に含める。
+- `ply`: 初期盤面を 0 とした手数。反則手も手数に含める。一方で `sfen` の末尾に含まれる番号は、反則手を除く着手数 + 1 （初期盤面 1）である。
 - `deadlineMs`: 何ミリ秒以内にレスポンスを返す必要があるか。これを超えると投了したとみなされる。
 - `positions`: `ply` 文字列をキーにした局面履歴
 - `sfen`: そのレコード時点で bot から見えている局面
@@ -182,8 +180,9 @@ INFO_CHECK = 3
 INFO_CHECKMATE = 4
 ```
 
-- game.type: `ついたて` | `ついたて5五` | `ついたてリレー` | `カスタム` のいずれか
-- game.param: ゲームのパラメータ。`game.type` が `カスタム` のときはここから初期盤面などの設定を読み取る必要がある。パラメータの記法は、ついたて将棋ビューワーを参照のこと。
+- `wasPromotion`: 直前手で成ったかどうか。相手の指し手は常に `false` にマスクされる。
+- game.type: `ダーク` | `ついたて` | `ついたて5五` | `ついたてリレー` | `カスタム` のいずれか
+- game.param: ゲームのパラメータ。`game.type` が `カスタム` のときはここから初期盤面などの設定を読み取る必要がある。パラメータの記法は、[ついたて将棋ビューワー](https://tsuitateviewer.web.app/about)を参照のこと。
 - game.requiredPlayers: プレイヤー数。リレー形式の場合のみ 2 以上になり得る。
 
 ## 検証とレスポンス
