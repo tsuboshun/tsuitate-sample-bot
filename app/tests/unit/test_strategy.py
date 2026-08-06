@@ -62,16 +62,14 @@ def _tsuitate_positions_for_moves(moves):
 
 def test_choose_move_returns_candidate_for_tsuitate_first_move():
     payload = {
-        "type": "your_turn",
+        "requestId": "game-tsuitate:0:b:0",
+        "gameId": "game-tsuitate",
         "color": "b",
         "number": 0,
         "ply": 0,
-        "deadlineMs": 1000,
         "game": {
             "type": "ついたて",
-            "gameKind": 1,
-            "promotionRank": 3,
-            "drawMoveCount": 150,
+            "param": "visibility_rule=tsuitate",
             "requiredPlayers": {
                 "b": 1,
                 "w": 1,
@@ -96,16 +94,14 @@ def test_choose_move_returns_candidate_for_tsuitate_first_move():
 
 def test_choose_move_returns_candidate_for_tsuitate55_second_move():
     payload = {
-        "type": "your_turn",
+        "requestId": "game-tsuitate55:1:w:0",
+        "gameId": "game-tsuitate55",
         "color": "w",
         "number": 0,
         "ply": 1,
-        "deadlineMs": 1000,
         "game": {
             "type": "ついたて5五",
-            "gameKind": 1,
-            "promotionRank": 1,
-            "drawMoveCount": 100,
+            "param": "promotion_rank=1&draw_move_count=100",
             "requiredPlayers": {
                 "b": 1,
                 "w": 1,
@@ -124,7 +120,7 @@ def test_choose_move_returns_candidate_for_tsuitate55_second_move():
                 "times": {"b": 297, "w": 300},
                 "byoyomiActive": {"b": False, "w": False},
                 "lastMove": "+1512HI",
-                "lastCapture": "P",
+                "lastCapture": "FU",
                 "lastInfo": 3,
             },
         },
@@ -137,15 +133,14 @@ def test_choose_move_returns_candidate_for_tsuitate55_second_move():
 
 def test_choose_move_returns_candidate_for_custom_3x4_third_move():
     payload = {
-        "type": "your_turn",
+        "requestId": "game-custom:2:b:0",
+        "gameId": "game-custom",
         "color": "b",
         "number": 0,
         "ply": 2,
-        "deadlineMs": 1000,
         "game": {
             "type": "カスタム",
-            "param": "gameKind=2&promotionRank=1",
-            "drawMoveCount": 100,
+            "param": "gameKind=2&promotionRank=1&drawMoveCount=100",
             "requiredPlayers": {
                 "b": 1,
                 "w": 1,
@@ -172,7 +167,7 @@ def test_choose_move_returns_candidate_for_custom_3x4_third_move():
                 "times": {"b": 297, "w": 297},
                 "byoyomiActive": {"b": False, "w": False},
                 "lastMove": "-2223FU",
-                "lastCapture": "P",
+                "lastCapture": "FU",
                 "lastInfo": 3,
             },
         },
@@ -285,16 +280,14 @@ def test_choose_move_for_long_tsuitate_position_finishes_within_5_seconds(capsys
     current_position = positions[str(len(moves))]
     assert len(positions) == len(moves) + 1
     payload = {
-        "type": "your_turn",
+        "requestId": f"game-long:{len(moves)}:b:0",
+        "gameId": "game-long",
         "color": "b",
         "number": 0,
         "ply": len(moves),
-        "deadlineMs": 5000,
         "game": {
             "type": "ついたて",
-            "gameKind": 1,
-            "promotionRank": 3,
-            "drawMoveCount": 150,
+            "param": "visibility_rule=tsuitate",
             "requiredPlayers": {
                 "b": 1,
                 "w": 1,

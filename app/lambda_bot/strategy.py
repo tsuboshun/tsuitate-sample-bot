@@ -17,9 +17,6 @@ class NoLegalMove(Exception):
 
 
 def choose_move(payload: dict[str, Any], tb: Any) -> str:
-    if payload.get("type") != "your_turn":
-        raise BadRequest("unsupported_request_type")
-
     color = _csa_color(payload.get("color"))
     position = _current_position(payload)
     game = _new_game(tb, payload, position)

@@ -11,6 +11,7 @@ from aws_cdk import (
 )
 from aws_cdk import aws_cloudfront as cloudfront
 from aws_cdk import aws_cloudfront_origins as origins
+from aws_cdk import aws_dynamodb as dynamodb
 from aws_cdk import aws_iam as iam
 from aws_cdk import aws_lambda as lambda_
 from aws_cdk import aws_logs as logs
@@ -64,6 +65,23 @@ class AppStack(Stack):
             "RandomLegalMoveBotLogGroup",
             removal_policy=RemovalPolicy.DESTROY,
         )
+        game_state_table = dynamodb.Table(
+            self,
+            "BotGameStateTable",
+            partition_key=dynamodb.Attribute(
+                name="botGameId",
+                type=dynamodb.AttributeType.STRING,
+            ),
+            sort_key=dynamodb.Attribute(
+                name="seat",
+                type=dynamodb.AttributeType.STRING,
+            ),
+            billing_mode=dynamodb.BillingMode.PROVISIONED,
+            read_capacity=25,
+            write_capacity=25,
+            time_to_live_attribute="expiresAt",
+            removal_policy=RemovalPolicy.DESTROY,
+        )
         bot_function = lambda_.Function(
             self,
             "RandomLegalMoveBot",
@@ -78,8 +96,11 @@ class AppStack(Stack):
             log_group=bot_log_group,
             environment={
                 "WEBHOOK_SECRET": webhook_secret.value_as_string,
+                "GAME_STATE_TABLE_NAME": game_state_table.table_name,
+                "GAME_STATE_TTL_SECONDS": "86400",
             },
         )
+        game_state_table.grant_read_write_data(bot_function)
 
         function_url = bot_function.add_function_url(
             auth_type=lambda_.FunctionUrlAuthType.AWS_IAM,

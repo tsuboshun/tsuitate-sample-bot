@@ -26,9 +26,12 @@ def test_bot_lambda_created():
         {
             "Architectures": ["arm64"],
             "Environment": {
-                "Variables": {
-                    "WEBHOOK_SECRET": {"Ref": "WebhookSecret"},
-                },
+                "Variables": assertions.Match.object_like(
+                    {
+                        "WEBHOOK_SECRET": {"Ref": "WebhookSecret"},
+                        "GAME_STATE_TTL_SECONDS": "86400",
+                    }
+                ),
             },
             "Handler": "handler.lambda_handler",
             "ReservedConcurrentExecutions": {"Ref": "ReservedConcurrency"},
@@ -46,6 +49,7 @@ def test_bot_lambda_created():
     template.resource_count_is("AWS::CloudFront::Distribution", 1)
     template.resource_count_is("AWS::CloudFront::OriginAccessControl", 1)
     template.resource_count_is("AWS::WAFv2::WebACL", 0)
+    template.resource_count_is("AWS::DynamoDB::Table", 1)
     template.resource_count_is("AWS::Lambda::Permission", 2)
     template.has_resource_properties(
         "AWS::Lambda::Permission",
@@ -68,5 +72,22 @@ def test_bot_lambda_created():
         {
             "DeletionPolicy": "Delete",
             "UpdateReplacePolicy": "Delete",
+        },
+    )
+    template.has_resource_properties(
+        "AWS::DynamoDB::Table",
+        {
+            "KeySchema": [
+                {"AttributeName": "botGameId", "KeyType": "HASH"},
+                {"AttributeName": "seat", "KeyType": "RANGE"},
+            ],
+            "ProvisionedThroughput": {
+                "ReadCapacityUnits": 25,
+                "WriteCapacityUnits": 25,
+            },
+            "TimeToLiveSpecification": {
+                "AttributeName": "expiresAt",
+                "Enabled": True,
+            },
         },
     )

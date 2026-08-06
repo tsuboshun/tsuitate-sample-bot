@@ -2,7 +2,7 @@
 
 ついたて将棋ビューワーの bot を AWS CloudFront + WAF + Lambda として実装する最小テンプレートです。
 
-Lambda はサイトの dispatcher から `your_turn` リクエストを受け取り、HMAC 署名を検証してから、bot の指し手を `move` として返します。
+Lambda はサイトの dispatcher から手番リクエストを受け取り、HMAC 署名を検証してから、bot の指し手を `move` として返します。
 
 ## 準備
 
@@ -113,10 +113,14 @@ pytest
 - `WEBHOOK_SECRET`: ついたて将棋ビューワーで一度だけ返されるシークレット。CDK の `WebhookSecret` パラメータから設定されます。
 - `MAX_BODY_BYTES`: 受け付けるリクエストの最大バイト数。未指定時は `128 * 1024`。
 - `WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS`: HMAC timestamp の許容秒数。未指定時は `300`。
+- `GAME_STATE_TABLE_NAME`: 対局ごとの `game` と結合済み `positions` を保存する DynamoDB テーブル。CDK により自動設定されます。
+- `GAME_STATE_TTL_SECONDS`: 対局状態の有効期間。CDK では `86400`（1 日）に固定されています。対局状態を更新するたびに期限も延長されます。
 - `ReservedConcurrency`: Lambda の同時実行数上限。未指定時は `2`。非常時は `0` に変更すると停止できます。
 - `WebhookPath`: bot 登録に使う webhook path。HMAC secret とは別のランダム値を指定してください。
 
 ## dispatcher からのリクエストモデル
+
+登録した Webhook endpoint には、bot の手番になるたびに JSON 形式の POST リクエストが届きます。初回リクエストには手数 0 から現在までの全局面と `game` が含まれ、2 回目以降は前回から増えた局面だけが送られます。最新の仕様は[ついたて将棋ビューワーの Bot 開発者向け仕様](https://tsuitateviewer.web.app/bot#bot-developer-guide)も参照してください。
 
 Headers:
 
@@ -131,37 +135,54 @@ x-amz-content-sha256: {hexSha256OfBody}
 Body:
 
 ```ts
-type BotTurnRequest = {
-  type: "your_turn";
+type Position = {
+  sfen: string;
+  fouls?: { b: number; w: number };
+  times?: { b: number; w: number };
+  byoyomiActive?: { b: boolean; w: boolean };
+  lastMove?: string;
+  lastInfo?: number;
+  lastCapture?: string;
+  wasPromotion?: boolean;
+};
+
+type Game = {
+  type: string;
+  param: string;
+  requiredPlayers: { b: number; w: number };
+};
+
+type BotTurnRequestBase = {
   requestId: string;
   gameId: string;
   color: "b" | "w";
   number: number;
   ply: number;
-  deadlineMs: number;
-  positions: Record<string, {
-    sfen: string;
-    fouls?: { b: number; w: number };
-    times?: { b: number; w: number };
-    byoyomiActive?: { b: boolean; w: boolean };
-    lastMove?: string;
-    lastInfo?: number;
-    lastCapture?: string;
-    wasPromotion?: boolean;
-  }>;
-  game: {
-    type: string;
-    param: string;
-    requiredPlayers: { b: number; w: number };
-  };
 };
+
+type InitialBotTurnRequest = BotTurnRequestBase & {
+  positions: Record<string, Position>; // 手数 0 から現在まで
+  game: Game;
+};
+
+type SubsequentBotTurnRequest = BotTurnRequestBase & {
+  basePly: number;
+  positions: Record<string, Position>; // basePly + 1 から現在まで
+  game?: never;
+};
+
+type BotTurnRequest = InitialBotTurnRequest | SubsequentBotTurnRequest;
 ```
 
 パラメータの意味:
+
+- `requestId`: リクエストごとの識別子。
+- `gameId`: 対局の識別子。局面履歴と `game` はこの値ごとに保持する。
+- `color`: bot の手番。`b` は先手、`w` は後手。
 - `number`: 同じ色の中で何番目の参加者かを表す 0 始まりの番号。リレー形式の場合のみ 1 以上になり得る。
 - `ply`: 初期盤面を 0 とした手数。反則手も手数に含める。一方で `sfen` の末尾に含まれる番号は、反則手を除く着手数 + 1 （初期盤面 1）である。
-- `deadlineMs`: 何ミリ秒以内にレスポンスを返す必要があるか。これを超えると投了したとみなされる。
-- `positions`: `ply` 文字列をキーにした局面履歴
+- `basePly`: 2 回目以降のリクエストにのみ含まれる、bot が保持済みと想定される最終手数。
+- `positions`: 手数の文字列をキーにした局面履歴。初回は手数 0 から現在まで、2 回目以降は `basePly + 1` から現在までが含まれる。
 - `sfen`: そのレコード時点で bot から見えている局面
 - `fouls`: 残り反則数
 - `times`: 残り時間
@@ -185,11 +206,74 @@ INFO_CHECKMATE = 4
 - game.param: ゲームのパラメータ。`game.type` が `カスタム` のときはここから初期盤面などの設定を読み取る必要がある。パラメータの記法は、[ついたて将棋ビューワー](https://tsuitateviewer.web.app/about)を参照のこと。
 - game.requiredPlayers: プレイヤー数。リレー形式の場合のみ 2 以上になり得る。
 
+### 初回リクエスト
+
+その対局で bot に届く最初のリクエストには、手数 0 から現在までの全局面と `game` が含まれます。
+
+```json
+{
+  "requestId": "4f31a682d9c04b55b51aa231:0:b:0",
+  "gameId": "4f31a682d9c04b55b51aa231",
+  "color": "b",
+  "number": 0,
+  "ply": 0,
+  "positions": {
+    "0": {
+      "sfen": "9/9/9/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+      "fouls": { "b": 9, "w": 9 },
+      "times": { "b": 300, "w": 300 },
+      "byoyomiActive": { "b": false, "w": false }
+    }
+  },
+  "game": {
+    "type": "ついたて",
+    "param": "visibility_rule=tsuitate",
+    "requiredPlayers": { "b": 1, "w": 1 }
+  }
+}
+```
+
+### 2 回目以降のリクエスト
+
+`basePly` は bot が保持済みと想定される最終手数です。`game` は含まれず、`positions` にはその次の局面から現在局面までが入ります。
+
+```json
+{
+  "requestId": "4f31a682d9c04b55b51aa231:2:b:0",
+  "gameId": "4f31a682d9c04b55b51aa231",
+  "color": "b",
+  "number": 0,
+  "ply": 2,
+  "basePly": 0,
+  "positions": {
+    "1": {
+      "sfen": "9/9/9/9/9/9/PP1PPPPPP/1B5R1/LNSGKGSNL w - 2",
+      "fouls": { "b": 9, "w": 9 },
+      "times": { "b": 294, "w": 300 },
+      "byoyomiActive": { "b": false, "w": false },
+      "lastMove": "+7776FU"
+    },
+    "2": {
+      "sfen": "9/9/9/9/9/9/PP1PPPPPP/1B5R1/LNSGKGSNL b - 3",
+      "fouls": { "b": 9, "w": 9 },
+      "times": { "b": 294, "w": 298 },
+      "byoyomiActive": { "b": false, "w": false },
+      "lastMove": "-0000ZZ"
+    }
+  }
+}
+```
+
+bot は `gameId` ごとに `game` と `positions` を保持してください。2 回目以降は、保持済みの最終手数が `basePly` と一致することを確認してから、受信した `positions` を同じ手数のキーで追加します。上の例では、保持している手数 0 に手数 1 と 2 を追加します。
+
+このサンプルでは DynamoDB に対局状態を保存します。保存単位は bot、対局、手番側、プレイヤー番号の組み合わせです。状態は最後の更新から 1 日で期限切れになり、DynamoDB TTL により自動削除されます。TTL の削除は非同期であるため、期限を過ぎた項目が物理的に残っている場合でも handler は利用しません。
+
 ## 検証とレスポンス
 
 - HMAC署名を検証する。
 - timestampが5分以上ずれているリクエストを拒否する。
-- `positions` などを読む。
+- 初回は `game` と `positions` を保存し、2 回目以降は `basePly` を検証して局面履歴を更新する。
+- 現在局面を読み、指し手を決定する。
 - 指し手を `move` として返す。
 
 ### bot のレスポンス例
