@@ -1,0 +1,2083 @@
+{
+    "color": "b",
+    "game": {
+        "param": "visibility_rule=tsuitate",
+        "requiredPlayers": {
+            "b": 1,
+            "w": 1
+        },
+        "type": "ついたて"
+    },
+    "gameId": "O1JypTydkGW-",
+    "number": 0,
+    "ply": 119,
+    "positions": {
+        "0": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "sfen": "9/9/9/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+            "times": {
+                "b": 299,
+                "w": 300
+            }
+        },
+        "1": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+7776FU",
+            "sfen": "9/9/9/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL w - 2",
+            "times": {
+                "b": 302,
+                "w": 299
+            }
+        },
+        "10": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+4958KI",
+            "sfen": "9/9/9/5B3/9/2P6/PP1PPPPPP/3SGS1R1/LN1GK2NL w - 10",
+            "times": {
+                "b": 314,
+                "w": 308
+            }
+        },
+        "100": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 6,
+                "w": 7
+            },
+            "lastCapture": "FU",
+            "lastInfo": 0,
+            "lastMove": "-0088ZZ",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2KS1PN1P/P1SS2R1L/9 b BNP 97",
+            "times": {
+                "b": 437,
+                "w": 359
+            }
+        },
+        "101": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 5,
+                "w": 7
+            },
+            "lastInfo": 1,
+            "lastMove": "+7788OU",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2KS1PN1P/P1SS2R1L/9 b BNP 97",
+            "times": {
+                "b": 437,
+                "w": 359
+            }
+        },
+        "102": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 5,
+                "w": 7
+            },
+            "lastInfo": 0,
+            "lastMove": "+0044KA",
+            "sfen": "7+N1/9/9/5B3/2P1P4/3P2PP1/2KS1PN1P/P1SS2R1L/9 w NP 98",
+            "times": {
+                "b": 439,
+                "w": 359
+            }
+        },
+        "103": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 5,
+                "w": 7
+            },
+            "lastCapture": "GI",
+            "lastInfo": 3,
+            "lastMove": "-0078ZZ",
+            "sfen": "7+N1/9/9/5B3/2P1P4/3P2PP1/2KS1PN1P/P2S2R1L/9 b NP 99",
+            "times": {
+                "b": 439,
+                "w": 360
+            }
+        },
+        "104": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 5,
+                "w": 7
+            },
+            "lastCapture": "KI",
+            "lastInfo": 0,
+            "lastMove": "+6778GI",
+            "sfen": "7+N1/9/9/5B3/2P1P4/3P2PP1/2K2PN1P/P1SS2R1L/9 w GNP 100",
+            "times": {
+                "b": 442,
+                "w": 359
+            }
+        },
+        "105": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 5,
+                "w": 7
+            },
+            "lastCapture": "GI",
+            "lastInfo": 0,
+            "lastMove": "-0068ZZ",
+            "sfen": "7+N1/9/9/5B3/2P1P4/3P2PP1/2K2PN1P/P1S3R1L/9 b GNP 101",
+            "times": {
+                "b": 442,
+                "w": 360
+            }
+        },
+        "106": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 4,
+                "w": 7
+            },
+            "lastInfo": 1,
+            "lastMove": "+3868HI",
+            "sfen": "7+N1/9/9/5B3/2P1P4/3P2PP1/2K2PN1P/P1S3R1L/9 b GNP 101",
+            "times": {
+                "b": 442,
+                "w": 360
+            }
+        },
+        "107": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 4,
+                "w": 7
+            },
+            "lastInfo": 0,
+            "lastMove": "+7867GI",
+            "sfen": "7+N1/9/9/5B3/2P1P4/3P2PP1/2KS1PN1P/P5R1L/9 w GNP 102",
+            "times": {
+                "b": 445,
+                "w": 360
+            }
+        },
+        "108": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 4,
+                "w": 7
+            },
+            "lastInfo": 3,
+            "lastMove": "-0000ZZ",
+            "sfen": "7+N1/9/9/5B3/2P1P4/3P2PP1/2KS1PN1P/P5R1L/9 b GNP 103",
+            "times": {
+                "b": 445,
+                "w": 361
+            }
+        },
+        "109": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 3,
+                "w": 7
+            },
+            "lastInfo": 2,
+            "lastMove": "+3868HI",
+            "sfen": "7+N1/9/9/5B3/2P1P4/3P2PP1/2KS1PN1P/P5R1L/9 b GNP 103",
+            "times": {
+                "b": 445,
+                "w": 361
+            }
+        },
+        "11": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/5B3/9/2P6/PP1PPPPPP/3SGS1R1/LN1GK2NL b - 11",
+            "times": {
+                "b": 314,
+                "w": 311
+            }
+        },
+        "110": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 2,
+                "w": 7
+            },
+            "lastInfo": 2,
+            "lastMove": "+7786OU",
+            "sfen": "7+N1/9/9/5B3/2P1P4/3P2PP1/2KS1PN1P/P5R1L/9 b GNP 103",
+            "times": {
+                "b": 445,
+                "w": 361
+            }
+        },
+        "111": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 2,
+                "w": 7
+            },
+            "lastInfo": 0,
+            "lastMove": "+7776OU",
+            "sfen": "7+N1/9/9/5B3/2P1P4/2KP2PP1/3S1PN1P/P5R1L/9 w GNP 104",
+            "times": {
+                "b": 448,
+                "w": 360
+            }
+        },
+        "112": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 2,
+                "w": 6
+            },
+            "lastInfo": 3,
+            "lastMove": "-0000ZZ",
+            "sfen": "7+N1/9/9/5B3/2P1P4/2KP2PP1/3S1PN1P/P5R1L/9 b GNP 105",
+            "times": {
+                "b": 448,
+                "w": 360
+            }
+        },
+        "113": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 2,
+                "w": 6
+            },
+            "lastCapture": "GI",
+            "lastInfo": 0,
+            "lastMove": "+7665OU",
+            "sfen": "7+N1/9/9/5B3/2PKP4/3P2PP1/3S1PN1P/P5R1L/9 w GSNP 106",
+            "times": {
+                "b": 451,
+                "w": 360
+            }
+        },
+        "114": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 2,
+                "w": 6
+            },
+            "lastInfo": 3,
+            "lastMove": "-0000ZZ",
+            "sfen": "7+N1/9/9/5B3/2PKP4/3P2PP1/3S1PN1P/P5R1L/9 b GSNP 107",
+            "times": {
+                "b": 451,
+                "w": 361
+            }
+        },
+        "115": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 1,
+                "w": 6
+            },
+            "lastInfo": 2,
+            "lastMove": "+6776GI",
+            "sfen": "7+N1/9/9/5B3/2PKP4/3P2PP1/3S1PN1P/P5R1L/9 b GSNP 107",
+            "times": {
+                "b": 451,
+                "w": 361
+            }
+        },
+        "116": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 1,
+                "w": 6
+            },
+            "lastCapture": "FU",
+            "lastInfo": 0,
+            "lastMove": "+6564OU",
+            "sfen": "7+N1/9/9/3K1B3/2P1P4/3P2PP1/3S1PN1P/P5R1L/9 w GSN2P 108",
+            "times": {
+                "b": 454,
+                "w": 361
+            }
+        },
+        "117": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 1,
+                "w": 6
+            },
+            "lastCapture": "FU",
+            "lastInfo": 3,
+            "lastMove": "-0075ZZ",
+            "sfen": "7+N1/9/9/3K1B3/4P4/3P2PP1/3S1PN1P/P5R1L/9 b GSN2P 109",
+            "times": {
+                "b": 453,
+                "w": 362
+            }
+        },
+        "118": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 0,
+                "w": 6
+            },
+            "lastInfo": 2,
+            "lastMove": "+6475OU",
+            "sfen": "7+N1/9/9/3K1B3/4P4/3P2PP1/3S1PN1P/P5R1L/9 b GSN2P 109",
+            "times": {
+                "b": 453,
+                "w": 362
+            }
+        },
+        "119": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 0,
+                "w": 6
+            },
+            "lastInfo": 2,
+            "lastMove": "+6473OU",
+            "sfen": "7+N1/9/9/3K1B3/4P4/3P2PP1/3S1PN1P/P5R1L/9 b GSN2P 109",
+            "times": {
+                "b": 453,
+                "w": 362
+            }
+        },
+        "12": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+3736FU",
+            "sfen": "9/9/9/5B3/9/2P3P2/PP1PPP1PP/3SGS1R1/LN1GK2NL w - 12",
+            "times": {
+                "b": 317,
+                "w": 311
+            }
+        },
+        "13": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/5B3/9/2P3P2/PP1PPP1PP/3SGS1R1/LN1GK2NL b - 13",
+            "times": {
+                "b": 317,
+                "w": 313
+            }
+        },
+        "14": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+2726FU",
+            "sfen": "9/9/9/5B3/9/2P3PP1/PP1PPP2P/3SGS1R1/LN1GK2NL w - 14",
+            "times": {
+                "b": 319,
+                "w": 313
+            }
+        },
+        "15": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/5B3/9/2P3PP1/PP1PPP2P/3SGS1R1/LN1GK2NL b - 15",
+            "times": {
+                "b": 319,
+                "w": 316
+            }
+        },
+        "16": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+1918KY",
+            "sfen": "9/9/9/5B3/9/2P3PP1/PP1PPP2P/3SGS1RL/LN1GK2N1 w - 16",
+            "times": {
+                "b": 322,
+                "w": 315
+            }
+        },
+        "17": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "FU",
+            "lastInfo": 0,
+            "lastMove": "-0097ZZ",
+            "sfen": "9/9/9/5B3/9/2P3PP1/1P1PPP2P/3SGS1RL/LN1GK2N1 b - 17",
+            "times": {
+                "b": 322,
+                "w": 318
+            }
+        },
+        "18": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "FU",
+            "lastInfo": 0,
+            "lastMove": "+9997KY",
+            "sfen": "9/9/9/5B3/9/2P3PP1/LP1PPP2P/3SGS1RL/1N1GK2N1 w P 18",
+            "times": {
+                "b": 325,
+                "w": 318
+            }
+        },
+        "19": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "KY",
+            "lastInfo": 0,
+            "lastMove": "-0097ZZ",
+            "sfen": "9/9/9/5B3/9/2P3PP1/1P1PPP2P/3SGS1RL/1N1GK2N1 b P 19",
+            "times": {
+                "b": 325,
+                "w": 320
+            }
+        },
+        "2": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "FU",
+            "lastInfo": 0,
+            "lastMove": "-0077ZZ",
+            "sfen": "9/9/9/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL w - 2",
+            "times": {
+                "b": 302,
+                "w": 299
+            }
+        },
+        "20": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "KY",
+            "lastInfo": 0,
+            "lastMove": "+8997KE",
+            "sfen": "9/9/9/5B3/9/2P3PP1/NP1PPP2P/3SGS1RL/3GK2N1 w LP 20",
+            "times": {
+                "b": 328,
+                "w": 320
+            }
+        },
+        "21": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/5B3/9/2P3PP1/NP1PPP2P/3SGS1RL/3GK2N1 b LP 21",
+            "times": {
+                "b": 328,
+                "w": 322
+            }
+        },
+        "22": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+9785KE",
+            "sfen": "9/9/9/5B3/1N7/2P3PP1/1P1PPP2P/3SGS1RL/3GK2N1 w LP 22",
+            "times": {
+                "b": 331,
+                "w": 322
+            }
+        },
+        "23": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/5B3/1N7/2P3PP1/1P1PPP2P/3SGS1RL/3GK2N1 b LP 23",
+            "times": {
+                "b": 331,
+                "w": 324
+            }
+        },
+        "24": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+2937KE",
+            "sfen": "9/9/9/5B3/1N7/2P3PP1/1P1PPPN1P/3SGS1RL/3GK4 w LP 24",
+            "times": {
+                "b": 334,
+                "w": 324
+            }
+        },
+        "25": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/5B3/1N7/2P3PP1/1P1PPPN1P/3SGS1RL/3GK4 b LP 25",
+            "times": {
+                "b": 334,
+                "w": 325
+            }
+        },
+        "26": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "KE",
+            "lastInfo": 0,
+            "lastMove": "+8593NK",
+            "sfen": "9/9/+N8/5B3/9/2P3PP1/1P1PPPN1P/3SGS1RL/3GK4 w NLP 26",
+            "times": {
+                "b": 337,
+                "w": 325
+            }
+        },
+        "27": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/+N8/5B3/9/2P3PP1/1P1PPPN1P/3SGS1RL/3GK4 b NLP 27",
+            "times": {
+                "b": 337,
+                "w": 326
+            }
+        },
+        "28": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+9394NK",
+            "sfen": "9/9/9/+N4B3/9/2P3PP1/1P1PPPN1P/3SGS1RL/3GK4 w NLP 28",
+            "times": {
+                "b": 340,
+                "w": 326
+            }
+        },
+        "29": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "KI",
+            "lastInfo": 3,
+            "lastMove": "-0069ZZ",
+            "sfen": "9/9/9/+N4B3/9/2P3PP1/1P1PPPN1P/3SGS1RL/4K4 b NLP 29",
+            "times": {
+                "b": 340,
+                "w": 327
+            }
+        },
+        "3": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 3",
+            "times": {
+                "b": 302,
+                "w": 301
+            }
+        },
+        "30": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "FU",
+            "lastInfo": 0,
+            "lastMove": "+5969OU",
+            "sfen": "9/9/9/+N4B3/9/2P3PP1/1P1PPPN1P/3SGS1RL/3K5 w NL2P 30",
+            "times": {
+                "b": 343,
+                "w": 327
+            }
+        },
+        "31": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/+N4B3/9/2P3PP1/1P1PPPN1P/3SGS1RL/3K5 b NL2P 31",
+            "times": {
+                "b": 343,
+                "w": 329
+            }
+        },
+        "32": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+4859GI",
+            "sfen": "9/9/9/+N4B3/9/2P3PP1/1P1PPPN1P/3SG2RL/3KS4 w NL2P 32",
+            "times": {
+                "b": 345,
+                "w": 328
+            }
+        },
+        "33": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/+N4B3/9/2P3PP1/1P1PPPN1P/3SG2RL/3KS4 b NL2P 33",
+            "times": {
+                "b": 345,
+                "w": 330
+            }
+        },
+        "34": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+0078KY",
+            "sfen": "9/9/9/+N4B3/9/2P3PP1/1P1PPPN1P/2LSG2RL/3KS4 w N2P 34",
+            "times": {
+                "b": 348,
+                "w": 330
+            }
+        },
+        "35": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/+N4B3/9/2P3PP1/1P1PPPN1P/2LSG2RL/3KS4 b N2P 35",
+            "times": {
+                "b": 348,
+                "w": 331
+            }
+        },
+        "36": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+4477KA",
+            "sfen": "9/9/9/+N8/9/2P3PP1/1PBPPPN1P/2LSG2RL/3KS4 w N2P 36",
+            "times": {
+                "b": 351,
+                "w": 331
+            }
+        },
+        "37": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/+N8/9/2P3PP1/1PBPPPN1P/2LSG2RL/3KS4 b N2P 37",
+            "times": {
+                "b": 351,
+                "w": 332
+            }
+        },
+        "38": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+2838HI",
+            "sfen": "9/9/9/+N8/9/2P3PP1/1PBPPPN1P/2LSG1R1L/3KS4 w N2P 38",
+            "times": {
+                "b": 354,
+                "w": 332
+            }
+        },
+        "39": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/+N8/9/2P3PP1/1PBPPPN1P/2LSG1R1L/3KS4 b N2P 39",
+            "times": {
+                "b": 354,
+                "w": 333
+            }
+        },
+        "4": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+8844KA",
+            "sfen": "9/9/9/5B3/9/2P6/PP1PPPPPP/7R1/LNSGKGSNL w - 4",
+            "times": {
+                "b": 305,
+                "w": 301
+            }
+        },
+        "40": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+8786FU",
+            "sfen": "9/9/9/+N8/9/1PP3PP1/2BPPPN1P/2LSG1R1L/3KS4 w N2P 40",
+            "times": {
+                "b": 357,
+                "w": 333
+            }
+        },
+        "41": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/+N8/9/1PP3PP1/2BPPPN1P/2LSG1R1L/3KS4 b N2P 41",
+            "times": {
+                "b": 357,
+                "w": 334
+            }
+        },
+        "42": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+6879GI",
+            "sfen": "9/9/9/+N8/9/1PP3PP1/2BPPPN1P/2L1G1R1L/2SKS4 w N2P 42",
+            "times": {
+                "b": 360,
+                "w": 334
+            }
+        },
+        "43": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/+N8/9/1PP3PP1/2BPPPN1P/2L1G1R1L/2SKS4 b N2P 43",
+            "times": {
+                "b": 360,
+                "w": 335
+            }
+        },
+        "44": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+0024KE",
+            "sfen": "9/9/9/+N6N1/9/1PP3PP1/2BPPPN1P/2L1G1R1L/2SKS4 w 2P 44",
+            "times": {
+                "b": 363,
+                "w": 335
+            }
+        },
+        "45": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "FU",
+            "lastInfo": 0,
+            "lastMove": "-0086ZZ",
+            "sfen": "9/9/9/+N6N1/9/2P3PP1/2BPPPN1P/2L1G1R1L/2SKS4 b 2P 45",
+            "times": {
+                "b": 363,
+                "w": 336
+            }
+        },
+        "46": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "FU",
+            "lastInfo": 0,
+            "lastMove": "+7786KA",
+            "sfen": "9/9/9/+N6N1/9/1BP3PP1/3PPPN1P/2L1G1R1L/2SKS4 w 3P 46",
+            "times": {
+                "b": 365,
+                "w": 336
+            }
+        },
+        "47": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "KA",
+            "lastInfo": 0,
+            "lastMove": "-0086ZZ",
+            "sfen": "9/9/9/+N6N1/9/2P3PP1/3PPPN1P/2L1G1R1L/2SKS4 b 3P 47",
+            "times": {
+                "b": 365,
+                "w": 337
+            }
+        },
+        "48": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+6766FU",
+            "sfen": "9/9/9/+N6N1/9/2PP2PP1/4PPN1P/2L1G1R1L/2SKS4 w 3P 48",
+            "times": {
+                "b": 368,
+                "w": 337
+            }
+        },
+        "49": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/+N6N1/9/2PP2PP1/4PPN1P/2L1G1R1L/2SKS4 b 3P 49",
+            "times": {
+                "b": 368,
+                "w": 338
+            }
+        },
+        "5": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/5B3/9/2P6/PP1PPPPPP/7R1/LNSGKGSNL b - 5",
+            "times": {
+                "b": 305,
+                "w": 304
+            }
+        },
+        "50": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+7877KY",
+            "sfen": "9/9/9/+N6N1/9/2PP2PP1/2L1PPN1P/4G1R1L/2SKS4 w 3P 50",
+            "times": {
+                "b": 371,
+                "w": 338
+            }
+        },
+        "51": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/+N6N1/9/2PP2PP1/2L1PPN1P/4G1R1L/2SKS4 b 3P 51",
+            "times": {
+                "b": 371,
+                "w": 339
+            }
+        },
+        "52": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+0093FU",
+            "sfen": "9/9/P8/+N6N1/9/2PP2PP1/2L1PPN1P/4G1R1L/2SKS4 w 2P 52",
+            "times": {
+                "b": 374,
+                "w": 339
+            }
+        },
+        "53": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/P8/+N6N1/9/2PP2PP1/2L1PPN1P/4G1R1L/2SKS4 b 2P 53",
+            "times": {
+                "b": 374,
+                "w": 341
+            }
+        },
+        "54": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+2412NK",
+            "sfen": "9/8+N/P8/+N8/9/2PP2PP1/2L1PPN1P/4G1R1L/2SKS4 w 2P 54",
+            "times": {
+                "b": 377,
+                "w": 341
+            }
+        },
+        "55": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 3,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/8+N/P8/+N8/9/2PP2PP1/2L1PPN1P/4G1R1L/2SKS4 b 2P 55",
+            "times": {
+                "b": 377,
+                "w": 342
+            }
+        },
+        "56": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+6968OU",
+            "sfen": "9/8+N/P8/+N8/9/2PP2PP1/2L1PPN1P/3KG1R1L/2S1S4 w 2P 56",
+            "times": {
+                "b": 380,
+                "w": 342
+            }
+        },
+        "57": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/8+N/P8/+N8/9/2PP2PP1/2L1PPN1P/3KG1R1L/2S1S4 b 2P 57",
+            "times": {
+                "b": 380,
+                "w": 343
+            }
+        },
+        "58": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+0088FU",
+            "sfen": "9/8+N/P8/+N8/9/2PP2PP1/2L1PPN1P/1P1KG1R1L/2S1S4 w P 58",
+            "times": {
+                "b": 383,
+                "w": 343
+            }
+        },
+        "59": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/8+N/P8/+N8/9/2PP2PP1/2L1PPN1P/1P1KG1R1L/2S1S4 b P 59",
+            "times": {
+                "b": 383,
+                "w": 344
+            }
+        },
+        "6": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+7968GI",
+            "sfen": "9/9/9/5B3/9/2P6/PP1PPPPPP/3S3R1/LN1GKGSNL w - 6",
+            "times": {
+                "b": 308,
+                "w": 304
+            }
+        },
+        "60": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+5756FU",
+            "sfen": "9/8+N/P8/+N8/9/2PPP1PP1/2L2PN1P/1P1KG1R1L/2S1S4 w P 60",
+            "times": {
+                "b": 386,
+                "w": 344
+            }
+        },
+        "61": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "FU",
+            "lastInfo": 0,
+            "lastMove": "-0093ZZ",
+            "sfen": "9/8+N/9/+N8/9/2PPP1PP1/2L2PN1P/1P1KG1R1L/2S1S4 b P 61",
+            "times": {
+                "b": 386,
+                "w": 345
+            }
+        },
+        "62": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "GI",
+            "lastInfo": 0,
+            "lastMove": "+9493NK",
+            "sfen": "9/8+N/+N8/9/9/2PPP1PP1/2L2PN1P/1P1KG1R1L/2S1S4 w SP 62",
+            "times": {
+                "b": 389,
+                "w": 345
+            }
+        },
+        "63": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastCapture": "NK",
+            "lastInfo": 0,
+            "lastMove": "-0093ZZ",
+            "sfen": "9/8+N/9/9/9/2PPP1PP1/2L2PN1P/1P1KG1R1L/2S1S4 b SP 63",
+            "times": {
+                "b": 389,
+                "w": 346
+            }
+        },
+        "64": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 8,
+                "w": 9
+            },
+            "lastInfo": 1,
+            "lastMove": "+6869OU",
+            "sfen": "9/8+N/9/9/9/2PPP1PP1/2L2PN1P/1P1KG1R1L/2S1S4 b SP 63",
+            "times": {
+                "b": 389,
+                "w": 346
+            }
+        },
+        "65": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 1,
+            "lastMove": "+0063GI",
+            "sfen": "9/8+N/9/9/9/2PPP1PP1/2L2PN1P/1P1KG1R1L/2S1S4 b SP 63",
+            "times": {
+                "b": 389,
+                "w": 346
+            }
+        },
+        "66": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+5857KI",
+            "sfen": "9/8+N/9/9/9/2PPP1PP1/2L1GPN1P/1P1K2R1L/2S1S4 w SP 64",
+            "times": {
+                "b": 391,
+                "w": 346
+            }
+        },
+        "67": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/8+N/9/9/9/2PPP1PP1/2L1GPN1P/1P1K2R1L/2S1S4 b SP 65",
+            "times": {
+                "b": 391,
+                "w": 347
+            }
+        },
+        "68": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+0054GI",
+            "sfen": "9/8+N/9/4S4/9/2PPP1PP1/2L1GPN1P/1P1K2R1L/2S1S4 w P 66",
+            "times": {
+                "b": 394,
+                "w": 347
+            }
+        },
+        "69": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/8+N/9/4S4/9/2PPP1PP1/2L1GPN1P/1P1K2R1L/2S1S4 b P 67",
+            "times": {
+                "b": 394,
+                "w": 348
+            }
+        },
+        "7": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/5B3/9/2P6/PP1PPPPPP/3S3R1/LN1GKGSNL b - 7",
+            "times": {
+                "b": 308,
+                "w": 306
+            }
+        },
+        "70": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastCapture": "FU",
+            "lastInfo": 0,
+            "lastMove": "+5463NG",
+            "sfen": "9/8+N/3+S5/9/9/2PPP1PP1/2L1GPN1P/1P1K2R1L/2S1S4 w 2P 68",
+            "times": {
+                "b": 397,
+                "w": 348
+            }
+        },
+        "71": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/8+N/3+S5/9/9/2PPP1PP1/2L1GPN1P/1P1K2R1L/2S1S4 b 2P 69",
+            "times": {
+                "b": 397,
+                "w": 349
+            }
+        },
+        "72": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+6372NG",
+            "sfen": "9/2+S5+N/9/9/9/2PPP1PP1/2L1GPN1P/1P1K2R1L/2S1S4 w 2P 70",
+            "times": {
+                "b": 400,
+                "w": 349
+            }
+        },
+        "73": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/2+S5+N/9/9/9/2PPP1PP1/2L1GPN1P/1P1K2R1L/2S1S4 b 2P 71",
+            "times": {
+                "b": 400,
+                "w": 351
+            }
+        },
+        "74": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+7281NG",
+            "sfen": "1+S7/8+N/9/9/9/2PPP1PP1/2L1GPN1P/1P1K2R1L/2S1S4 w 2P 72",
+            "times": {
+                "b": 403,
+                "w": 351
+            }
+        },
+        "75": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "1+S7/8+N/9/9/9/2PPP1PP1/2L1GPN1P/1P1K2R1L/2S1S4 b 2P 73",
+            "times": {
+                "b": 402,
+                "w": 352
+            }
+        },
+        "76": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+0098FU",
+            "sfen": "1+S7/8+N/9/9/9/2PPP1PP1/2L1GPN1P/PP1K2R1L/2S1S4 w P 74",
+            "times": {
+                "b": 405,
+                "w": 352
+            }
+        },
+        "77": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "1+S7/8+N/9/9/9/2PPP1PP1/2L1GPN1P/PP1K2R1L/2S1S4 b P 75",
+            "times": {
+                "b": 405,
+                "w": 353
+            }
+        },
+        "78": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+8191NG",
+            "sfen": "+S8/8+N/9/9/9/2PPP1PP1/2L1GPN1P/PP1K2R1L/2S1S4 w P 76",
+            "times": {
+                "b": 408,
+                "w": 353
+            }
+        },
+        "79": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "+S8/8+N/9/9/9/2PPP1PP1/2L1GPN1P/PP1K2R1L/2S1S4 b P 77",
+            "times": {
+                "b": 408,
+                "w": 354
+            }
+        },
+        "8": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+3948GI",
+            "sfen": "9/9/9/5B3/9/2P6/PP1PPPPPP/3S1S1R1/LN1GKG1NL w - 8",
+            "times": {
+                "b": 311,
+                "w": 306
+            }
+        },
+        "80": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "+9192NG",
+            "sfen": "9/+S7+N/9/9/9/2PPP1PP1/2L1GPN1P/PP1K2R1L/2S1S4 w P 78",
+            "times": {
+                "b": 411,
+                "w": 354
+            }
+        },
+        "81": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastCapture": "NG",
+            "lastInfo": 0,
+            "lastMove": "-0092ZZ",
+            "sfen": "9/8+N/9/9/9/2PPP1PP1/2L1GPN1P/PP1K2R1L/2S1S4 b P 79",
+            "times": {
+                "b": 411,
+                "w": 353
+            }
+        },
+        "82": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastInfo": 0,
+            "lastMove": "+7675FU",
+            "sfen": "9/8+N/9/9/2P6/3PP1PP1/2L1GPN1P/PP1K2R1L/2S1S4 w P 80",
+            "times": {
+                "b": 414,
+                "w": 353
+            }
+        },
+        "83": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/8+N/9/9/2P6/3PP1PP1/2L1GPN1P/PP1K2R1L/2S1S4 b P 81",
+            "times": {
+                "b": 414,
+                "w": 355
+            }
+        },
+        "84": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastInfo": 0,
+            "lastMove": "+5655FU",
+            "sfen": "9/8+N/9/9/2P1P4/3P2PP1/2L1GPN1P/PP1K2R1L/2S1S4 w P 82",
+            "times": {
+                "b": 417,
+                "w": 355
+            }
+        },
+        "85": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/8+N/9/9/2P1P4/3P2PP1/2L1GPN1P/PP1K2R1L/2S1S4 b P 83",
+            "times": {
+                "b": 417,
+                "w": 356
+            }
+        },
+        "86": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastCapture": "KE",
+            "lastInfo": 0,
+            "lastMove": "+1221NK",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2L1GPN1P/PP1K2R1L/2S1S4 w NP 84",
+            "times": {
+                "b": 420,
+                "w": 356
+            }
+        },
+        "87": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastCapture": "KY",
+            "lastInfo": 3,
+            "lastMove": "-0077ZZ",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/4GPN1P/PP1K2R1L/2S1S4 b NP 85",
+            "times": {
+                "b": 419,
+                "w": 356
+            }
+        },
+        "88": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastCapture": "KA",
+            "lastInfo": 0,
+            "lastMove": "+6877OU",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2K1GPN1P/PP4R1L/2S1S4 w BNP 86",
+            "times": {
+                "b": 422,
+                "w": 356
+            }
+        },
+        "89": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastInfo": 3,
+            "lastMove": "-0000ZZ",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2K1GPN1P/PP4R1L/2S1S4 b BNP 87",
+            "times": {
+                "b": 422,
+                "w": 356
+            }
+        },
+        "9": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 9,
+                "w": 9
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "9/9/9/5B3/9/2P6/PP1PPPPPP/3S1S1R1/LN1GKG1NL b - 9",
+            "times": {
+                "b": 311,
+                "w": 308
+            }
+        },
+        "90": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastCapture": "GI",
+            "lastInfo": 0,
+            "lastMove": "+7968GI",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2K1GPN1P/PP1S2R1L/4S4 w BSNP 88",
+            "times": {
+                "b": 425,
+                "w": 356
+            }
+        },
+        "91": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2K1GPN1P/PP1S2R1L/4S4 b BSNP 89",
+            "times": {
+                "b": 425,
+                "w": 357
+            }
+        },
+        "92": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 8
+            },
+            "lastInfo": 0,
+            "lastMove": "+6867GI",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2KSGPN1P/PP4R1L/4S4 w BSNP 90",
+            "times": {
+                "b": 428,
+                "w": 357
+            }
+        },
+        "93": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 7
+            },
+            "lastCapture": "KI",
+            "lastInfo": 0,
+            "lastMove": "-0057ZZ",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2KS1PN1P/PP4R1L/4S4 b BSNP 91",
+            "times": {
+                "b": 428,
+                "w": 357
+            }
+        },
+        "94": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 7
+            },
+            "lastInfo": 0,
+            "lastMove": "+6778GI",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2K2PN1P/PPS3R1L/4S4 w BSNP 92",
+            "times": {
+                "b": 431,
+                "w": 357
+            }
+        },
+        "95": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 7
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2K2PN1P/PPS3R1L/4S4 b BSNP 93",
+            "times": {
+                "b": 431,
+                "w": 358
+            }
+        },
+        "96": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 7
+            },
+            "lastInfo": 0,
+            "lastMove": "+0067GI",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2KS1PN1P/PPS3R1L/4S4 w BNP 94",
+            "times": {
+                "b": 434,
+                "w": 358
+            }
+        },
+        "97": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 7,
+                "w": 7
+            },
+            "lastInfo": 0,
+            "lastMove": "-0000ZZ",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2KS1PN1P/PPS3R1L/4S4 b BNP 95",
+            "times": {
+                "b": 434,
+                "w": 359
+            }
+        },
+        "98": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 6,
+                "w": 7
+            },
+            "lastInfo": 1,
+            "lastMove": "+7768OU",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2KS1PN1P/PPS3R1L/4S4 b BNP 95",
+            "times": {
+                "b": 434,
+                "w": 359
+            }
+        },
+        "99": {
+            "byoyomiActive": {
+                "b": false,
+                "w": false
+            },
+            "fouls": {
+                "b": 6,
+                "w": 7
+            },
+            "lastInfo": 0,
+            "lastMove": "+5968GI",
+            "sfen": "7+N1/9/9/9/2P1P4/3P2PP1/2KS1PN1P/PPSS2R1L/9 w BNP 96",
+            "times": {
+                "b": 437,
+                "w": 359
+            }
+        }
+    },
+    "requestId": "ad66a6ea-a526-4451-bd91-e47403a68c03"
+}
