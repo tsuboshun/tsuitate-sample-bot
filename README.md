@@ -227,7 +227,7 @@ INFO_CHECKMATE = 4
   },
   "game": {
     "type": "ついたて",
-    "param": "visibility_rule=tsuitate",
+    "param": "&promotion_rank=3&enable_try_rule=false&n_players=1.1&visibility_rule=tsuitate&time_limits=180.180&fischer_increment=0&byoyomi=30&foul_limits=9.9&draw_move_count=150",
     "requiredPlayers": { "b": 1, "w": 1 }
   }
 }
