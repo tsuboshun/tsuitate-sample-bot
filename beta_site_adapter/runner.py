@@ -3,7 +3,10 @@ from __future__ import annotations
 import json
 import logging
 import queue
+import re
+import signal
 import threading
+from pathlib import Path
 from typing import Any
 
 from .config import Config
@@ -19,6 +22,7 @@ from .strategy_client import (
 
 LOG = logging.getLogger("beta_site_adapter")
 REJOIN_DELAY_SECONDS = 20.0
+BOT_INPUT_LOG_DIR = Path("beta_site_adapter/logs")
 
 
 class BetaSiteAdapter:
@@ -38,18 +42,33 @@ class BetaSiteAdapter:
         self.pending_uncertain_move: tuple[str, int, int] | None = None
         self._rejoin_timer: threading.Timer | None = None
         self._rejoin_generation = 0
+        self._shutdown_requested = False
+        self._shutdown_complete = threading.Event()
+        self._initialized_log_games: set[str] = set()
+        self._last_logged_position_ply: dict[str, int] = {}
         self._worker = threading.Thread(target=self._run_events, daemon=True)
         self._register_handlers()
 
     def run(self) -> None:
-        self._worker.start()
-        self.socket.connect(
-            self.config.site_url,
-            auth={"token": self.config.bot_token},
-            transports=["websocket"],
+        previous_sigint_handler = signal.getsignal(signal.SIGINT)
+        signal.signal(
+            signal.SIGINT,
+            lambda _signum, _frame: self.events.put(("shutdown", None)),
         )
-        LOG.info("connected to %s", self.config.site_url)
-        self.socket.wait()
+        try:
+            self._worker.start()
+            self.socket.connect(
+                self.config.site_url,
+                auth={"token": self.config.bot_token},
+                transports=["websocket"],
+            )
+            LOG.info("connected to %s", self.config.site_url)
+            self.socket.wait()
+        finally:
+            signal.signal(signal.SIGINT, previous_sigint_handler)
+            self._cancel_rejoin()
+            if self.socket.connected:
+                self.socket.disconnect()
 
     def _register_handlers(self) -> None:
         @self.socket.event
@@ -93,6 +112,12 @@ class BetaSiteAdapter:
                 LOG.exception("failed to handle %s", event)
 
     def _handle_event(self, event: str, data: Any) -> None:
+        if event == "shutdown":
+            self._request_shutdown()
+            if self.session is None and self.socket.connected:
+                self.socket.disconnect()
+            return
+
         if event == "connect":
             if self.session:
                 if self.pending_uncertain_move:
@@ -100,7 +125,7 @@ class BetaSiteAdapter:
                 else:
                     self._sync()
                 self._maybe_think()
-            elif self._rejoin_timer is None:
+            elif not self._shutdown_requested and self._rejoin_timer is None:
                 self._join_queue()
             return
 
@@ -111,6 +136,9 @@ class BetaSiteAdapter:
             color = data.get("yourColor")
             if not isinstance(game_id, str) or color not in {"sente", "gote"}:
                 LOG.error("invalid match:found payload: %r", data)
+                return
+            if self._shutdown_requested:
+                LOG.info("ignoring match while shutdown is pending: %s", game_id)
                 return
             if self.session:
                 if game_id != self.session.game_id:
@@ -156,15 +184,37 @@ class BetaSiteAdapter:
             LOG.info("game ended: %s", self.session.game_id)
             self.session = None
             self.pending_uncertain_move = None
-            self._schedule_rejoin()
+            if self._shutdown_requested:
+                self._shutdown_complete.set()
+                if self.socket.connected:
+                    self.socket.disconnect()
+            else:
+                self._schedule_rejoin()
             return
 
         if event == "join":
             if data != self._rejoin_generation:
                 return
             self._rejoin_timer = None
-            if self.session is None and self.socket.connected:
+            if (
+                not self._shutdown_requested
+                and self.session is None
+                and self.socket.connected
+            ):
                 self._join_queue()
+
+    def _request_shutdown(self) -> None:
+        if self._shutdown_requested:
+            return
+        self._shutdown_requested = True
+        self._cancel_rejoin()
+        if self.session is None:
+            LOG.info("shutdown requested; no game is active")
+            self._shutdown_complete.set()
+            return
+        LOG.info(
+            "shutdown requested; waiting for game end: %s", self.session.game_id
+        )
 
     def _cancel_rejoin(self) -> None:
         self._rejoin_generation += 1
@@ -207,6 +257,10 @@ class BetaSiteAdapter:
             return view
         if view is None:
             LOG.warning("active game was not found during sync")
+            if self._shutdown_requested:
+                self.session = None
+                self.pending_uncertain_move = None
+                self._shutdown_complete.set()
         return None
 
     def _maybe_think(self) -> None:
@@ -218,15 +272,7 @@ class BetaSiteAdapter:
         payload = session.strategy_payload(
             full_history=self.config.strategy_mode == "local"
         )
-        LOG.info(
-            "bot input: %s",
-            json.dumps(
-                payload,
-                ensure_ascii=False,
-                sort_keys=True,
-                separators=(",", ":"),
-            ),
-        )
+        self._write_bot_input(payload)
         try:
             csa_move = self.strategy.choose_move(payload)
             usi_move = csa_to_usi(csa_move, before)
@@ -277,6 +323,50 @@ class BetaSiteAdapter:
 
         LOG.error("game:move rejected: %r", ack)
         self._sync()
+
+    def _write_bot_input(self, payload: dict[str, Any]) -> None:
+        game_id = str(payload.get("gameId") or "unknown-game")
+        safe_game_id = re.sub(r"[^A-Za-z0-9_-]", "_", game_id)
+        BOT_INPUT_LOG_DIR.mkdir(parents=True, exist_ok=True)
+        path = BOT_INPUT_LOG_DIR / f"{safe_game_id}.jsonl"
+
+        first_write = game_id not in self._initialized_log_games
+        mode = "w" if first_write else "a"
+        with path.open(mode, encoding="utf-8") as fp:
+            if first_write:
+                metadata = {
+                    key: payload[key]
+                    for key in ("gameId", "color", "number", "game")
+                    if key in payload
+                }
+                fp.write(
+                    json.dumps(metadata, ensure_ascii=False, separators=(",", ":"))
+                    + "\n"
+                )
+                self._initialized_log_games.add(game_id)
+
+            raw_positions = payload.get("positions")
+            if isinstance(raw_positions, dict):
+                last_logged_ply = self._last_logged_position_ply.get(game_id, -1)
+                ordered_positions = {
+                    int(key): value
+                    for key, value in sorted(
+                        raw_positions.items(), key=lambda item: int(item[0])
+                    )
+                    if int(key) > last_logged_ply
+                }
+            else:
+                ordered_positions = {}
+            fp.write(
+                json.dumps(
+                    {"positions": ordered_positions},
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                )
+                + "\n"
+            )
+            if ordered_positions:
+                self._last_logged_position_ply[game_id] = max(ordered_positions)
 
     def _sync_raw(self) -> dict[str, Any] | None:
         if not self.session or not self.socket.connected:
