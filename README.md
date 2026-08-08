@@ -251,14 +251,16 @@ INFO_CHECKMATE = 4
       "fouls": { "b": 9, "w": 9 },
       "times": { "b": 294, "w": 300 },
       "byoyomiActive": { "b": false, "w": false },
-      "lastMove": "+7776FU"
+      "lastMove": "+7776FU",
+      "lastInfo": 0
     },
     "2": {
       "sfen": "9/9/9/9/9/9/PP1PPPPPP/1B5R1/LNSGKGSNL b - 3",
       "fouls": { "b": 9, "w": 9 },
       "times": { "b": 294, "w": 298 },
       "byoyomiActive": { "b": false, "w": false },
-      "lastMove": "-0000ZZ"
+      "lastMove": "-0000ZZ",
+      "lastInfo": 0
     }
   }
 }
